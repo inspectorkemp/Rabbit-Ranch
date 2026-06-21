@@ -11,8 +11,13 @@ from .. import models, schemas
 router = APIRouter(prefix="/animals", tags=["animals"])
 
 
+_FORBIDDEN_CREATE_STATUSES = {"deceased", "harvested"}
+
+
 @router.post("/", response_model=schemas.AnimalOut)
 def create_animal(payload: schemas.AnimalCreate, db: Session = Depends(get_db)):
+    if payload.status in _FORBIDDEN_CREATE_STATUSES:
+        raise HTTPException(400, f"Cannot create an animal with status '{payload.status}'")
     animal = models.Animal(**payload.model_dump())
     db.add(animal)
     db.commit()

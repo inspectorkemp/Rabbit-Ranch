@@ -19,6 +19,8 @@ def record_harvest(payload: schemas.HarvestCreate, db: Session = Depends(get_db)
     animal = db.get(models.Animal, payload.animal_id)
     if not animal:
         raise HTTPException(404, "Animal not found")
+    if animal.status in ("harvested", "sold", "deceased"):
+        raise HTTPException(400, f"Cannot harvest an animal with status '{animal.status}'")
 
     harvest = models.Harvest(**payload.model_dump())
     animal.status = "harvested"

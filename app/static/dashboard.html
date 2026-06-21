@@ -8,126 +8,228 @@
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body data-page="dashboard">
-  <header class="header">
-    <div class="brand">
-      <h1>Rabbit Ranch</h1>
-      <nav class="nav">
-        <a class="active" href="/dashboard">Dashboard</a>
-        <a href="/ranch/animals">Animals</a>
-        <a href="/ranch/breedings">Breedings</a>
-        <a href="/ranch/kindlings">Kindlings</a>
-        <a href="/ranch/weanings">Weanings</a>
-        <a href="/ranch/harvests">Harvests</a>
-        <a href="/ranch/sales">Sales</a>
-        <a href="/ranch/feed-costs">Feed Costs</a>
-        <a href="/ranch/reports">Reports</a>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-logo">🐇</span>
+        <span class="sidebar-title">Rabbit Ranch</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Herd</div>
+          <a class="nav-item active" href="/dashboard">
+            <span class="nav-icon">◈</span><span class="nav-label">Dashboard</span>
+          </a>
+          <a class="nav-item" href="/ranch/animals">
+            <span class="nav-icon">◉</span><span class="nav-label">Animals</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Operations</div>
+          <a class="nav-item" href="/ranch/breedings">
+            <span class="nav-icon">⊗</span><span class="nav-label">Breedings</span>
+          </a>
+          <a class="nav-item" href="/ranch/kindlings">
+            <span class="nav-icon">◇</span><span class="nav-label">Kindlings</span>
+          </a>
+          <a class="nav-item" href="/ranch/weanings">
+            <span class="nav-icon">◻</span><span class="nav-label">Weanings</span>
+          </a>
+          <a class="nav-item" href="/ranch/harvests">
+            <span class="nav-icon">✦</span><span class="nav-label">Harvests</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Finances</div>
+          <a class="nav-item" href="/ranch/sales">
+            <span class="nav-icon">◎</span><span class="nav-label">Sales</span>
+          </a>
+          <a class="nav-item" href="/ranch/feed-costs">
+            <span class="nav-icon">◌</span><span class="nav-label">Feed Costs</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Analytics</div>
+          <a class="nav-item" href="/ranch/reports">
+            <span class="nav-icon">≡</span><span class="nav-label">Reports</span>
+          </a>
+        </div>
       </nav>
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">☾</button>
+        <a href="/docs" target="_blank" rel="noopener" class="sidebar-docs-link">API Docs</a>
+      </div>
+    </aside>
+
+    <div class="page-wrap">
+      <header class="page-header">
+        <h1 class="page-title">Dashboard</h1>
+        <div class="page-actions">
+          <button id="refreshBtn" class="btn-ghost">Refresh</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="grid">
+          <div class="card">
+            <div class="kpi-label">Total Litters</div>
+            <div class="kpi-value" id="m_total_litters">—</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Avg Litter Size</div>
+            <div class="kpi-value" id="m_avg_litter_size">—</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Kit Survival (to wean)</div>
+            <div class="kpi-value" id="m_survival">—</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Avg Days to Harvest</div>
+            <div class="kpi-value" id="m_days_to_harvest">—</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Harvested Rabbits</div>
+            <div class="kpi-value" id="m_harvested">—</div>
+          </div>
+        </section>
+
+        <section class="tables" style="margin-top: 16px;">
+          <div class="card todo-card">
+            <div class="card-title">
+              <h2>To-Do</h2>
+              <div class="actions-row">
+                <label class="mini">Kindling window
+                  <select id="todo_kindling_window">
+                    <option value="3">3d</option>
+                    <option value="7" selected>7d</option>
+                    <option value="14">14d</option>
+                    <option value="21">21d</option>
+                  </select>
+                </label>
+                <label class="mini">Wean age
+                  <select id="todo_wean_age">
+                    <option value="35">35d</option>
+                    <option value="42" selected>42d</option>
+                    <option value="49">49d</option>
+                  </select>
+                </label>
+                <label class="mini">Harvest age
+                  <select id="todo_harvest_age">
+                    <option value="70">70d</option>
+                    <option value="84" selected>84d</option>
+                    <option value="90">90d</option>
+                    <option value="98">98d</option>
+                  </select>
+                </label>
+                <button id="todoApplyBtn" type="button" class="btn-ghost">Apply</button>
+              </div>
+            </div>
+            <div class="todo-grid">
+              <div class="todo-col">
+                <div class="todo-head">
+                  <div class="todo-title">Kindlings due</div>
+                  <div class="todo-count" id="todo_kindlings_count">—</div>
+                </div>
+                <ul class="todo-list" id="todo_kindlings"></ul>
+              </div>
+              <div class="todo-col">
+                <div class="todo-head">
+                  <div class="todo-title">Weanings due</div>
+                  <div class="todo-count" id="todo_weanings_count">—</div>
+                </div>
+                <ul class="todo-list" id="todo_weanings"></ul>
+              </div>
+              <div class="todo-col">
+                <div class="todo-head">
+                  <div class="todo-title">Harvest ready</div>
+                  <div class="todo-count" id="todo_harvest_count">—</div>
+                </div>
+                <ul class="todo-list" id="todo_harvest"></ul>
+              </div>
+            </div>
+            <div class="todo-foot" id="todo_asof">—</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <h2>Recent Breedings</h2>
+              <a class="small-link" href="/ranch/breedings">Open</a>
+            </div>
+            <div class="table-wrap">
+              <table id="breedingsTable">
+                <thead><tr><th>ID</th><th>Doe</th><th>Buck</th><th>Bred</th><th>Expected</th><th>Result</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <h2>Recent Litters</h2>
+              <a class="small-link" href="/ranch/kindlings">Open</a>
+            </div>
+            <div class="table-wrap">
+              <table id="littersTable">
+                <thead><tr><th>ID</th><th>Breeding</th><th>Kindled</th><th>Alive</th><th>Dead</th><th>Weaned</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <h2>Recent Harvests</h2>
+              <a class="small-link" href="/ranch/harvests">Open</a>
+            </div>
+            <div class="table-wrap">
+              <table id="harvestsTable">
+                <thead><tr><th>ID</th><th>Animal</th><th>Date</th><th>Live (g)</th><th>Carcass (g)</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <h2>Recent Animals</h2>
+              <a class="small-link" href="/ranch/animals">Open</a>
+            </div>
+            <div class="table-wrap">
+              <table id="animalsTable">
+                <thead><tr><th>ID</th><th>Tattoo</th><th>Sex</th><th>Birth Date</th><th>Breed</th><th>Status</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
-    <div class="header-actions">
-      <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
-      <button id="refreshBtn">Refresh</button>
-      <a href="/docs" target="_blank" rel="noopener">API Docs</a>
-    </div>
-  </header>
 
-  <main class="container">
-    <section class="grid">
-      <div class="card"><div class="label">Total Litters</div><div class="value" id="m_total_litters">—</div></div>
-      <div class="card"><div class="label">Avg Litter Size</div><div class="value" id="m_avg_litter_size">—</div></div>
-      <div class="card"><div class="label">Kit Survival (to wean)</div><div class="value" id="m_survival">—</div></div>
-      <div class="card"><div class="label">Avg Days to Harvest</div><div class="value" id="m_days_to_harvest">—</div></div>
-      <div class="card"><div class="label">Harvested Rabbits</div><div class="value" id="m_harvested">—</div></div>
-    </section>
+  </div>
 
-    <section class="tables" style="margin-top: 12px;">
-      <div class="card todo-card">
-        <div class="card-title">
-          <h2>To-Do</h2>
-          <div class="actions-row">
-            <label class="mini">Kindling window
-              <select id="todo_kindling_window">
-                <option value="3">3d</option>
-                <option value="7" selected>7d</option>
-                <option value="14">14d</option>
-                <option value="21">21d</option>
-              </select>
-            </label>
-            <label class="mini">Wean age
-              <select id="todo_wean_age">
-                <option value="35">35d</option>
-                <option value="42" selected>42d</option>
-                <option value="49">49d</option>
-              </select>
-            </label>
-            <label class="mini">Harvest age
-              <select id="todo_harvest_age">
-                <option value="70">70d</option>
-                <option value="84" selected>84d</option>
-                <option value="90">90d</option>
-                <option value="98">98d</option>
-              </select>
-            </label>
-            <button id="todoApplyBtn" type="button">Apply</button>
-          </div>
-        </div>
-        <div class="todo-grid">
-          <div class="todo-col">
-            <div class="todo-head"><div class="todo-title">Kindlings due</div><div class="todo-count" id="todo_kindlings_count">—</div></div>
-            <ul class="todo-list" id="todo_kindlings"></ul>
-          </div>
-          <div class="todo-col">
-            <div class="todo-head"><div class="todo-title">Weanings due</div><div class="todo-count" id="todo_weanings_count">—</div></div>
-            <ul class="todo-list" id="todo_weanings"></ul>
-          </div>
-          <div class="todo-col">
-            <div class="todo-head"><div class="todo-title">Harvest ready</div><div class="todo-count" id="todo_harvest_count">—</div></div>
-            <ul class="todo-list" id="todo_harvest"></ul>
-          </div>
-        </div>
-        <div class="todo-foot" id="todo_asof">—</div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><h2>Recent Breedings</h2><a class="small-link" href="/ranch/breedings">Open</a></div>
-        <div class="table-wrap">
-          <table id="breedingsTable">
-            <thead><tr><th>ID</th><th>Doe</th><th>Buck</th><th>Bred</th><th>Expected</th><th>Result</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><h2>Recent Litters</h2><a class="small-link" href="/ranch/kindlings">Open</a></div>
-        <div class="table-wrap">
-          <table id="littersTable">
-            <thead><tr><th>ID</th><th>Breeding</th><th>Kindled</th><th>Alive</th><th>Dead</th><th>Weaned</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><h2>Recent Harvests</h2><a class="small-link" href="/ranch/harvests">Open</a></div>
-        <div class="table-wrap">
-          <table id="harvestsTable">
-            <thead><tr><th>ID</th><th>Animal</th><th>Date</th><th>Live (g)</th><th>Carcass (g)</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><h2>Recent Animals</h2><a class="small-link" href="/ranch/animals">Open</a></div>
-        <div class="table-wrap">
-          <table id="animalsTable">
-            <thead><tr><th>ID</th><th>Tattoo</th><th>Sex</th><th>Status</th><th>Birth Date</th><th>Breed</th><th>Litter</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
+  <nav class="bottom-tabs">
+    <a class="bottom-tab active" href="/dashboard">
+      <span class="bottom-tab-icon">◈</span>
+      <span>Home</span>
+    </a>
+    <a class="bottom-tab" href="/ranch/animals">
+      <span class="bottom-tab-icon">◉</span>
+      <span>Animals</span>
+    </a>
+    <a class="bottom-tab" href="/ranch/breedings">
+      <span class="bottom-tab-icon">⊗</span>
+      <span>Breed</span>
+    </a>
+    <a class="bottom-tab" href="/ranch/harvests">
+      <span class="bottom-tab-icon">✦</span>
+      <span>Harvest</span>
+    </a>
+    <a class="bottom-tab" href="/ranch/reports">
+      <span class="bottom-tab-icon">≡</span>
+      <span>Reports</span>
+    </a>
+  </nav>
 
   <div id="toast" class="toast" hidden></div>
   <script src="/static/app.js"></script>
