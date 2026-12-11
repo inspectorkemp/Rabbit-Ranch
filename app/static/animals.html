@@ -3,105 +3,189 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Animals</title>
-  <link rel="stylesheet" href="/static/styles.css" />
+  <title>Animals — Rabbit Ranch</title>
   <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})();</script>
+  <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body data-page="animals">
-  <header class="header">
-    <div class="brand">
-      <h1>Rabbit Ranch</h1>
-      <nav class="nav">
-        <a href="/dashboard">Dashboard</a>
-        <a class="active" href="/ranch/animals">Animals</a>
-        <a href="/ranch/breedings">Breedings</a>
-        <a href="/ranch/kindlings">Kindlings</a>
-        <a href="/ranch/weanings">Weanings</a>
-        <a href="/ranch/harvests">Harvests</a>
-        <a href="/ranch/sales">Sales</a>
-        <a href="/ranch/feed-costs">Feed Costs</a>
-        <a href="/ranch/reports">Reports</a>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-logo">🐇</span>
+        <span class="sidebar-title">Rabbit Ranch</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Herd</div>
+          <a class="nav-item" href="/dashboard">
+            <span class="nav-icon">◈</span><span class="nav-label">Dashboard</span>
+          </a>
+          <a class="nav-item active" href="/ranch/animals">
+            <span class="nav-icon">◉</span><span class="nav-label">Animals</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Operations</div>
+          <a class="nav-item" href="/ranch/breedings">
+            <span class="nav-icon">⊗</span><span class="nav-label">Breedings</span>
+          </a>
+          <a class="nav-item" href="/ranch/kindlings">
+            <span class="nav-icon">◇</span><span class="nav-label">Kindlings</span>
+          </a>
+          <a class="nav-item" href="/ranch/weanings">
+            <span class="nav-icon">◻</span><span class="nav-label">Weanings</span>
+          </a>
+          <a class="nav-item" href="/ranch/harvests">
+            <span class="nav-icon">✦</span><span class="nav-label">Harvests</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Finances</div>
+          <a class="nav-item" href="/ranch/sales">
+            <span class="nav-icon">◎</span><span class="nav-label">Sales</span>
+          </a>
+          <a class="nav-item" href="/ranch/feed-costs">
+            <span class="nav-icon">◌</span><span class="nav-label">Feed Costs</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Analytics</div>
+          <a class="nav-item" href="/ranch/reports">
+            <span class="nav-icon">≡</span><span class="nav-label">Reports</span>
+          </a>
+        </div>
       </nav>
-    </div>
-    <div class="header-actions">
-            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
-      <button id="refreshBtn">Refresh</button>
-      <a href="/docs" target="_blank" rel="noopener">API Docs</a>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="two-col">
-      <div class="card">
-        <h2>Create Animal</h2>
-        <form id="animalForm" class="form">
-          <label>Tattoo<input name="tattoo" required /></label>
-          <label>Sex
-            <select name="sex" required>
-              <option value="F">F</option>
-              <option value="M">M</option>
-              <option value="U">U</option>
-            </select>
-          </label>
-          <label>Status
-            <select name="status" required>
-              <option value="breeder">breeder</option>
-              <option value="growout">growout</option>
-              <option value="sold">sold</option>
-            </select>
-          </label>
-          <div class="hint" style="grid-column: 1 / -1; margin-top: -4px;">
-            To mark an animal <code>harvested</code>, use the Harvests page. To mark <code>deceased</code>, use the Mortality form below.
-          </div>
-          <label>Breed<input name="breed" /></label>
-          <label>Color<input name="color" /></label>
-          <label>Birth Date<input type="date" name="birth_date" /></label>
-          <label>Source<input name="source" /></label>
-          <label>Notes<input name="notes" /></label>
-          <button type="submit">Save Animal</button>
-        </form>
-
-        <hr class="divider" />
-
-        <h2 style="margin-top:12px;">Record Mortality</h2>
-        <form id="mortalityForm" class="form">
-          <label>Animal
-            <select id="mortalityAnimal" name="animal_id" required>
-              <option value="">Select animal…</option>
-            </select>
-          </label>
-          <label>Death Date<input type="date" name="death_date" /></label>
-          <label style="grid-column: 1 / -1;">Reason / Notes<input name="death_reason" placeholder="e.g., illness, injury, unknown" /></label>
-          <button type="submit">Mark Deceased</button>
-        </form>
-        <div class="hint">This sets status to <code>deceased</code> (separate from Harvests).</div>
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">☾</button>
+        <a href="/docs" target="_blank" rel="noopener" class="sidebar-docs-link">API Docs</a>
       </div>
+    </aside>
 
-      <div class="card">
-        <div class="card-title">
-          <h2>Animals</h2>
-          <div class="actions-row">
-            <div class="tabs" id="animalStatusTabs" role="tablist" aria-label="Animal status">
-              <button type="button" class="tab active" data-status="">All</button>
-              <button type="button" class="tab" data-status="breeder">Breeders</button>
-              <button type="button" class="tab" data-status="growout">Growouts</button>
-              <button type="button" class="tab" data-status="sold">Sold</button>
-              <button type="button" class="tab" data-status="harvested">Harvested</button>
-              <button type="button" class="tab" data-status="deceased">Deceased</button>
+    <div class="page-wrap">
+      <header class="page-header">
+        <h1 class="page-title">Animals</h1>
+        <div class="page-actions">
+          <button id="refreshBtn" class="btn-ghost">Refresh</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="two-col">
+          <div style="display: grid; gap: 12px; align-content: start;">
+            <div class="card">
+              <h2>Create Animal</h2>
+              <form id="animalForm" class="form">
+                <label>Tattoo<input name="tattoo" required /></label>
+                <label>Sex
+                  <select name="sex" required>
+                    <option value="F">F</option>
+                    <option value="M">M</option>
+                    <option value="U">U</option>
+                  </select>
+                </label>
+                <label>Status
+                  <select name="status" required>
+                    <option value="breeder">breeder</option>
+                    <option value="growout">growout</option>
+                    <option value="sold">sold</option>
+                  </select>
+                </label>
+                <div class="hint" style="grid-column: 1 / -1; margin-top: -4px;">
+                  To mark an animal <code>harvested</code>, use the Harvests page. To mark <code>deceased</code>, use the Mortality form below.
+                </div>
+                <label>Breed<input name="breed" /></label>
+                <label>Color<input name="color" /></label>
+                <label>Birth Date<input type="date" name="birth_date" /></label>
+                <label>Source<input name="source" /></label>
+                <label>Notes<input name="notes" /></label>
+                <button type="submit">Save Animal</button>
+              </form>
             </div>
-            <input id="animalFilter" class="filter" placeholder="Filter (tattoo/breed/color/litter)…" />
+
+            <div class="card">
+              <h2>Record Mortality</h2>
+              <form id="mortalityForm" class="form">
+                <label>Animal
+                  <select id="mortalityAnimal" name="animal_id" required>
+                    <option value="">Select animal…</option>
+                  </select>
+                </label>
+                <label>Death Date<input type="date" name="death_date" /></label>
+                <label style="grid-column: 1 / -1;">Reason / Notes<input name="death_reason" placeholder="e.g., illness, injury, unknown" /></label>
+                <button type="submit">Mark Deceased</button>
+              </form>
+              <div class="hint">This sets status to <code>deceased</code> (separate from Harvests).</div>
+            </div>
           </div>
-        </div>
-        <div class="hint" id="animalCounts">—</div>
-        <div class="table-wrap">
-          <table id="animalsTable">
-            <thead><tr><th>ID</th><th>Tattoo</th><th>Sex</th><th>Status</th><th>Birth Date</th><th>Breed</th><th>Litter</th></tr></thead>
-            <tbody></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </main>
+
+          <div class="card">
+            <div class="card-title">
+              <h2>Animals</h2>
+              <div class="actions-row">
+                <div id="viewToggle" class="view-toggle">
+                  <button type="button" class="view-btn active" data-view="grid">Grid</button>
+                  <button type="button" class="view-btn" data-view="table">Table</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="actions-row" style="margin-bottom: 10px; flex-wrap: wrap; gap: 6px;">
+              <div class="tabs" id="animalStatusTabs" role="tablist" aria-label="Animal status">
+                <button type="button" class="tab active" data-status="">All</button>
+                <button type="button" class="tab" data-status="breeder">Breeders</button>
+                <button type="button" class="tab" data-status="growout">Growouts</button>
+                <button type="button" class="tab" data-status="sold">Sold</button>
+                <button type="button" class="tab" data-status="harvested">Harvested</button>
+                <button type="button" class="tab" data-status="deceased">Deceased</button>
+              </div>
+              <input id="animalFilter" class="filter" placeholder="Filter (tattoo/breed/color)…" />
+            </div>
+
+            <div class="hint" id="animalCounts" style="margin-bottom: 10px;">—</div>
+
+            <div id="cageGrid" class="cage-grid"></div>
+
+            <div id="tableWrap" class="table-wrap" style="display: none;">
+              <table id="animalsTable">
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Tattoo</th><th>Sex</th><th>Birth Date</th>
+                    <th>Breed</th><th>Color</th><th>Litter</th><th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+  </div>
+
+  <nav class="bottom-tabs">
+    <a class="bottom-tab" href="/dashboard">
+      <span class="bottom-tab-icon">◈</span>
+      <span>Home</span>
+    </a>
+    <a class="bottom-tab active" href="/ranch/animals">
+      <span class="bottom-tab-icon">◉</span>
+      <span>Animals</span>
+    </a>
+    <a class="bottom-tab" href="/ranch/breedings">
+      <span class="bottom-tab-icon">⊗</span>
+      <span>Breed</span>
+    </a>
+    <a class="bottom-tab" href="/ranch/harvests">
+      <span class="bottom-tab-icon">✦</span>
+      <span>Harvest</span>
+    </a>
+    <a class="bottom-tab" href="/ranch/reports">
+      <span class="bottom-tab-icon">≡</span>
+      <span>Reports</span>
+    </a>
+  </nav>
 
   <div id="toast" class="toast" hidden></div>
   <script src="/static/app.js"></script>

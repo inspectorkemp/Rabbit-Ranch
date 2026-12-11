@@ -3,168 +3,234 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Reports</title>
-  <link rel="stylesheet" href="/static/styles.css" />
+  <title>Reports — Rabbit Ranch</title>
   <script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);})();</script>
+  <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body data-page="reports">
-  <header class="header">
-    <div class="brand">
-      <h1>Rabbit Ranch</h1>
-      <nav class="nav">
-        <a href="/dashboard">Dashboard</a>
-        <a href="/ranch/animals">Animals</a>
-        <a href="/ranch/breedings">Breedings</a>
-        <a href="/ranch/kindlings">Kindlings</a>
-        <a href="/ranch/weanings">Weanings</a>
-        <a href="/ranch/harvests">Harvests</a>
-        <a href="/ranch/sales">Sales</a>
-        <a href="/ranch/feed-costs">Feed Costs</a>
-        <a class="active" href="/ranch/reports">Reports</a>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-logo">🐇</span>
+        <span class="sidebar-title">Rabbit Ranch</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Herd</div>
+          <a class="nav-item" href="/dashboard">
+            <span class="nav-icon">◈</span><span class="nav-label">Dashboard</span>
+          </a>
+          <a class="nav-item" href="/ranch/animals">
+            <span class="nav-icon">◉</span><span class="nav-label">Animals</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Operations</div>
+          <a class="nav-item" href="/ranch/breedings">
+            <span class="nav-icon">⊗</span><span class="nav-label">Breedings</span>
+          </a>
+          <a class="nav-item" href="/ranch/kindlings">
+            <span class="nav-icon">◇</span><span class="nav-label">Kindlings</span>
+          </a>
+          <a class="nav-item" href="/ranch/weanings">
+            <span class="nav-icon">◻</span><span class="nav-label">Weanings</span>
+          </a>
+          <a class="nav-item" href="/ranch/harvests">
+            <span class="nav-icon">✦</span><span class="nav-label">Harvests</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Finances</div>
+          <a class="nav-item" href="/ranch/sales">
+            <span class="nav-icon">◎</span><span class="nav-label">Sales</span>
+          </a>
+          <a class="nav-item" href="/ranch/feed-costs">
+            <span class="nav-icon">◌</span><span class="nav-label">Feed Costs</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-label">Analytics</div>
+          <a class="nav-item active" href="/ranch/reports">
+            <span class="nav-icon">≡</span><span class="nav-label">Reports</span>
+          </a>
+        </div>
       </nav>
-    </div>
-    <div class="header-actions">
-            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
-      <button id="refreshBtn">Refresh</button>
-      <a href="/docs" target="_blank" rel="noopener">API Docs</a>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="two-col">
-      <div class="card">
-        <h2>Visual Reports</h2>
-        <p class="hint">Pick an optional date range and click Apply to update KPI tiles and charts. If no dates are set, this shows all-time.</p>
-
-        <form id="visualReportsForm" class="form" autocomplete="off">
-          <label>Start Date<input type="date" id="vr_start" name="start_date" /></label>
-          <label>End Date<input type="date" id="vr_end" name="end_date" /></label>
-          <button id="vr_apply" type="submit">Apply</button>
-        </form>
-
-        <div class="hint" id="vr_range">—</div>
-
-        <!-- Production KPIs -->
-        <div class="grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 12px;">
-          <div class="card" style="padding: 10px;">
-            <div class="label">Litters</div>
-            <div class="value" id="k_litters">—</div>
-          </div>
-          <div class="card" style="padding: 10px;">
-            <div class="label">Avg Litter Size</div>
-            <div class="value" id="k_avg_litter">—</div>
-          </div>
-          <div class="card" style="padding: 10px;">
-            <div class="label">Survival to Wean</div>
-            <div class="value" id="k_survival">—</div>
-          </div>
-          <div class="card" style="padding: 10px;">
-            <div class="label">Harvests</div>
-            <div class="value" id="k_harvests">—</div>
-          </div>
-          <div class="card" style="padding: 10px;">
-            <div class="label">Avg Days to Harvest</div>
-            <div class="value" id="k_days">—</div>
-          </div>
-          <div class="card" style="padding: 10px;">
-            <div class="label">Avg Yield</div>
-            <div class="value" id="k_yield">—</div>
-          </div>
-          <div class="card" style="padding: 10px; grid-column: 1 / -1;">
-            <div class="label">Mortality</div>
-            <div class="value" id="k_mortality">—</div>
-          </div>
-        </div>
-
-        <!-- Feed Cost KPIs -->
-        <h2 style="margin-top: 16px; margin-bottom: 8px;">Feed Costs</h2>
-        <div class="grid" style="grid-template-columns: repeat(3, 1fr);">
-          <div class="card" style="padding: 10px;">
-            <div class="label">Total Feed Spend</div>
-            <div class="value" id="k_feed_total">—</div>
-          </div>
-          <div class="card" style="padding: 10px;">
-            <div class="label">Avg / Month</div>
-            <div class="value" id="k_feed_per_month">—</div>
-          </div>
-          <div class="card" style="padding: 10px;">
-            <div class="label">Cost / Harvested Rabbit</div>
-            <div class="value" id="k_feed_per_rabbit">—</div>
-          </div>
-        </div>
-
-        <hr class="divider" />
-
-        <!-- Production charts -->
-        <div class="card" style="padding: 10px; margin-bottom: 10px;">
-          <div class="card-title" style="margin-bottom: 6px;">
-            <h2>Litters by Month</h2><span class="hint">count</span>
-          </div>
-          <div id="chart_litters" class="chart"></div>
-        </div>
-
-        <div class="card" style="padding: 10px; margin-bottom: 10px;">
-          <div class="card-title" style="margin-bottom: 6px;">
-            <h2>Weaned by Month</h2><span class="hint">count</span>
-          </div>
-          <div id="chart_weaned" class="chart"></div>
-        </div>
-
-        <div class="card" style="padding: 10px; margin-bottom: 10px;">
-          <div class="card-title" style="margin-bottom: 6px;">
-            <h2>Harvests by Month</h2><span class="hint">count</span>
-          </div>
-          <div id="chart_harvests" class="chart"></div>
-        </div>
-
-        <div class="card" style="padding: 10px; margin-bottom: 10px;">
-          <div class="card-title" style="margin-bottom: 6px;">
-            <h2>Avg Yield by Month</h2><span class="hint">percent</span>
-          </div>
-          <div id="chart_yield" class="chart"></div>
-        </div>
-
-        <!-- Feed cost chart -->
-        <div class="card" style="padding: 10px;">
-          <div class="card-title" style="margin-bottom: 6px;">
-            <h2>Feed Cost by Month</h2><span class="hint">dollars</span>
-          </div>
-          <div id="chart_feed_cost" class="chart"></div>
-        </div>
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">☾</button>
+        <a href="/docs" target="_blank" rel="noopener" class="sidebar-docs-link">API Docs</a>
       </div>
+    </aside>
 
-      <div class="card">
-        <h2>CSV Reports</h2>
-        <p class="hint">Raw data export. Optional date range. Each button downloads a CSV.</p>
+    <div class="page-wrap">
+      <header class="page-header">
+        <h1 class="page-title">Reports</h1>
+        <div class="page-actions">
+          <button id="refreshBtn" class="btn-ghost">Refresh</button>
+        </div>
+      </header>
 
-        <form id="reportsForm" class="form" method="GET">
-          <label>Start Date<input type="date" name="start_date" /></label>
-          <label>End Date<input type="date" name="end_date" /></label>
-          <button type="submit" formaction="/reports/breedings.csv">Download Breedings CSV</button>
-          <button type="submit" formaction="/reports/litters.csv">Download Litters CSV</button>
-          <button type="submit" formaction="/reports/harvests.csv">Download Harvests CSV</button>
-          <button type="submit" formaction="/reports/feed-costs.csv">Download Feed Costs CSV</button>
-        </form>
+      <main class="container">
 
-        <div class="hint" style="margin-top:12px;">
-          Visual JSON endpoint:
-          <ul>
-            <li><code>/reports/summary</code> (optional <code>?start_date=YYYY-MM-DD&amp;end_date=YYYY-MM-DD</code>)</li>
-          </ul>
+        <!-- Date range + presets -->
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-title" style="margin-bottom: 12px;">
+            <h2>Date Range</h2>
+            <div class="actions-row">
+              <button class="btn-ghost" data-preset="30d">30d</button>
+              <button class="btn-ghost" data-preset="90d">90d</button>
+              <button class="btn-ghost" data-preset="1y">1 year</button>
+              <button class="btn-ghost" data-preset="all">All time</button>
+            </div>
+          </div>
+          <form id="visualReportsForm" class="form" autocomplete="off" style="grid-template-columns: 1fr 1fr auto;">
+            <label>Start Date<input type="date" id="vr_start" name="start_date" /></label>
+            <label>End Date<input type="date" id="vr_end" name="end_date" /></label>
+            <div style="display: flex; align-items: flex-end;">
+              <button id="vr_apply" type="submit">Apply</button>
+            </div>
+          </form>
+          <div class="hint" id="vr_range" style="margin-top: 8px;">—</div>
         </div>
 
-        <hr class="divider" />
-
-        <h2>Report Notes</h2>
-        <div class="hint">
-          <strong>Survival to wean</strong> uses only litters with a <code>weaned_count</code> recorded.<br/>
-          <strong>Avg yield</strong> uses harvests with both live and carcass weights set.<br/>
-          <strong>Mortality</strong> uses animals with status <code>deceased</code>; date filtering only applies when <code>death_date</code> is present.<br/>
-          <strong>Cost / harvested rabbit</strong> divides total feed spend by harvested count in the same date range.
+        <!-- View toggle: Narrative / Charts -->
+        <div class="card-title" style="margin-bottom: 12px;">
+          <div id="reportViewToggle" class="view-toggle">
+            <button type="button" class="view-btn active" data-view="narrative">Narrative</button>
+            <button type="button" class="view-btn" data-view="charts">Charts &amp; KPIs</button>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
+
+        <!-- Narrative cards -->
+        <div id="narrativeCards"></div>
+
+        <!-- Charts + KPIs view -->
+        <div id="chartView" style="display: none;">
+          <section class="grid" style="margin-bottom: 16px;">
+            <div class="card">
+              <div class="kpi-label">Litters</div>
+              <div class="kpi-value" id="k_litters">—</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Avg Litter Size</div>
+              <div class="kpi-value" id="k_avg_litter">—</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Survival to Wean</div>
+              <div class="kpi-value" id="k_survival">—</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Harvests</div>
+              <div class="kpi-value" id="k_harvests">—</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Avg Days to Harvest</div>
+              <div class="kpi-value" id="k_days">—</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Avg Yield</div>
+              <div class="kpi-value" id="k_yield">—</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Mortality</div>
+              <div class="kpi-value" id="k_mortality">—</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Total Feed Spend</div>
+              <div class="kpi-value" id="k_feed_total">—</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Feed / Month</div>
+              <div class="kpi-value" id="k_feed_per_month">—</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">Cost / Harvested Rabbit</div>
+              <div class="kpi-value" id="k_feed_per_rabbit">—</div>
+            </div>
+          </section>
+
+          <div class="card" style="margin-bottom: 12px;">
+            <div class="card-title" style="margin-bottom: 8px;">
+              <h2>Litters by Month</h2><span class="hint">count</span>
+            </div>
+            <div id="chart_litters" class="chart"></div>
+          </div>
+
+          <div class="card" style="margin-bottom: 12px;">
+            <div class="card-title" style="margin-bottom: 8px;">
+              <h2>Weaned by Month</h2><span class="hint">count</span>
+            </div>
+            <div id="chart_weaned" class="chart"></div>
+          </div>
+
+          <div class="card" style="margin-bottom: 12px;">
+            <div class="card-title" style="margin-bottom: 8px;">
+              <h2>Harvests by Month</h2><span class="hint">count</span>
+            </div>
+            <div id="chart_harvests" class="chart"></div>
+          </div>
+
+          <div class="card" style="margin-bottom: 12px;">
+            <div class="card-title" style="margin-bottom: 8px;">
+              <h2>Avg Yield by Month</h2><span class="hint">percent</span>
+            </div>
+            <div id="chart_yield" class="chart"></div>
+          </div>
+
+          <div class="card" style="margin-bottom: 12px;">
+            <div class="card-title" style="margin-bottom: 8px;">
+              <h2>Feed Cost by Month</h2><span class="hint">dollars</span>
+            </div>
+            <div id="chart_feed_cost" class="chart"></div>
+          </div>
+        </div>
+
+        <!-- CSV exports -->
+        <div class="card" style="margin-top: 20px;">
+          <h2>CSV Reports</h2>
+          <p class="hint" style="margin: 8px 0 12px;">Raw data export. Optional date range. Each button downloads a CSV.</p>
+          <form id="reportsForm" class="form" method="GET">
+            <label>Start Date<input type="date" name="start_date" /></label>
+            <label>End Date<input type="date" name="end_date" /></label>
+            <button type="submit" formaction="/reports/breedings.csv">Breedings CSV</button>
+            <button type="submit" formaction="/reports/litters.csv">Litters CSV</button>
+            <button type="submit" formaction="/reports/harvests.csv">Harvests CSV</button>
+            <button type="submit" formaction="/reports/feed-costs.csv">Feed Costs CSV</button>
+          </form>
+          <div class="hint" style="margin-top: 12px;">
+            <strong>Survival to wean</strong> uses only litters with a <code>weaned_count</code> recorded.
+            <strong>Avg yield</strong> uses harvests with both live and carcass weights set.
+            <strong>Mortality</strong> uses animals with status <code>deceased</code>; date filtering only applies when <code>death_date</code> is present.
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <nav class="bottom-tabs">
+    <a class="bottom-tab" href="/dashboard">
+      <span class="bottom-tab-icon">◈</span>
+      <span>Home</span>
+    </a>
+    <a class="bottom-tab" href="/ranch/animals">
+      <span class="bottom-tab-icon">◉</span>
+      <span>Animals</span>
+    </a>
+    <a class="bottom-tab" href="/ranch/breedings">
+      <span class="bottom-tab-icon">⊗</span>
+      <span>Breed</span>
+    </a>
+    <a class="bottom-tab" href="/ranch/harvests">
+      <span class="bottom-tab-icon">✦</span>
+      <span>Harvest</span>
+    </a>
+    <a class="bottom-tab active" href="/ranch/reports">
+      <span class="bottom-tab-icon">≡</span>
+      <span>Reports</span>
+    </a>
+  </nav>
 
   <div id="toast" class="toast" hidden></div>
   <script src="/static/app.js"></script>
